@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>انگریزی سیکھیں</title>
+<meta name="claude:search" content="A beginner English course for Urdu speakers. The interface is fully in Urdu. Learners go through word cards with Urdu pronunciation and meaning, tap to hear English spoken, then take a short multiple-choice quiz. Three levels unlock step by step with growing vocabulary. A grammar section covers tenses, parts of speech, active and passive voice, modals and more with practice questions. A conversation mode lets learners practice choosing the right replies in everyday dialogues. A speaking mode listens through the microphone and checks how closely the learner repeats each English line. Similar to a flashcard app like Duolingo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f8;--card:#fff;--ink:#14263d;--mute:#5b6b7e;--line:#d6dee8;--main:#1f4e79;--onmain:#fff;--ok:#1b7a5a;--okbg:#dff3ea;--bad:#b83a14;--badbg:#fbe3da;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1824;--card:#172636;--ink:#e8eef5;--mute:#9db0c4;--line:#2b3f54;--main:#7fb4e6;--onmain:#0e1824;--ok:#5fd0a2;--okbg:#14382c;--bad:#ff9a73;--badbg:#412016;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1824;--card:#172636;--ink:#e8eef5;--mute:#9db0c4;--line:#2b3f54;--main:#7fb4e6;--onmain:#0e1824;--ok:#5fd0a2;--okbg:#14382c;--bad:#ff9a73;--badbg:#412016;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;line-height:2}
+main{max-width:520px;margin:0 auto;padding:16px}
+.en{font-family:'Atkinson Hyperlegible',system-ui,sans-serif;direction:ltr;unicode-bidi:isolate;line-height:1.3}
+h1{font-size:1.6rem;margin:8px 0 0;line-height:1.9}
+p.sub{margin:0 0 16px;color:var(--mute)}
+.lesson{display:flex;align-items:center;gap:14px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:10px;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.lesson .badge{flex:none;min-width:56px;height:56px;border-radius:12px;background:var(--main);color:var(--onmain);display:grid;place-items:center;font-size:1.25rem;font-weight:700}
+.lesson b{display:block;font-weight:600}.lesson small{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:2px 14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:2px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--main);color:var(--onmain);border-color:var(--main)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center}
+.card .big{font-size:2.3rem;font-weight:700;margin:6px 0}
+.card .pron{font-size:1.25rem;color:var(--main)}
+.card .mean{font-size:1.5rem;margin-top:6px}
+.say{margin:10px auto 0;display:inline-flex;align-items:center;gap:8px;background:var(--main);color:var(--onmain);border:0;border-radius:999px;padding:4px 22px}
+.nav{display:flex;gap:10px;margin-top:14px}
+.nav button{flex:1;padding:4px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.nav button:disabled{opacity:.4}
+.count{text-align:center;color:var(--mute);margin-top:8px}
+.opt{display:block;width:100%;margin-top:10px;padding:2px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:1.25rem}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.primary{display:block;width:100%;margin-top:14px;padding:4px;border:0;border-radius:12px;background:var(--main);color:var(--onmain);font-weight:600}
+.result{font-size:2.6rem;font-weight:700;margin:4px 0}
+.lv{font-size:1.1rem;margin:18px 0 6px;color:var(--main)}.lock{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:6px 12px;margin:0 0 10px}.ex{border-top:1px solid var(--line);margin-top:10px;padding-top:6px;text-align:start}.ex .en{font-weight:700;font-size:1.15rem}.ex small{color:var(--mute);font-size:1rem}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 0 30%}.inp{width:100%;font-size:1.2rem;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin-top:10px;direction:ltr;text-align:left}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f4e79">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<main id="app"></main>
+<script>
+const P=s=>s.split(';').map(x=>x.split(','));
+const abc=P('Apple,ایپل,سیب;Ball,بال,گیند;Cat,کیٹ,بلی;Dog,ڈاگ,کتا;Egg,ایگ,انڈا;Fish,فش,مچھلی;Goat,گوٹ,بکری;House,ہاؤس,گھر;Ice,آئس,برف;Juice,جوس,رس;Key,کی,چابی;Lion,لائن,شیر;Moon,مون,چاند;Nose,نوز,ناک;Orange,اورنج,مالٹا;Pen,پین,قلم;Queen,کوئین,ملکہ;Rain,رین,بارش;Sun,سن,سورج;Tree,ٹری,درخت;Umbrella,امبریلا,چھتری;Van,وین,گاڑی (وین);Water,واٹر,پانی;X-ray,ایکس رے,ایکس رے;Yogurt,یوگرٹ,دہی;Zebra,زیبرا,زیبرا');
+const nm='اے,بی,سی,ڈی,ای,ایف,جی,ایچ,آئی,جے,کے,ایل,ایم,این,او,پی,کیو,آر,ایس,ٹی,یو,وی,ڈبلیو,ایکس,وائی,زیڈ'.split(',');
+const alpha=abc.map((w,i)=>{const c=String.fromCharCode(65+i);return[c+' '+c.toLowerCase()+' — '+w[0],nm[i]+' — '+w[1],w[2]]});
+const L=[
+{id:'abc',t:'حروفِ تہجی',e:'A B C',w:alpha},
+{id:'greet',t:'سلام دعا',e:'Hi',w:P('Hello,ہیلو,ہیلو / سلام;Good morning,گُڈ مارننگ,صبح بخیر;Good night,گُڈ نائٹ,شب بخیر;Thank you,تھینک یو,شکریہ;Please,پلیز,مہربانی کر کے;Sorry,سوری,معاف کیجیے;Yes,یس,جی ہاں;No,نو,جی نہیں;Goodbye,گُڈ بائے,خدا حافظ')},
+{id:'num',t:'گنتی ۱ سے ۱۰',e:'1 2 3',w:P('One,ون,ایک;Two,ٹو,دو;Three,تھری,تین;Four,فور,چار;Five,فائیو,پانچ;Six,سکس,چھ;Seven,سیون,سات;Eight,ایٹ,آٹھ;Nine,نائن,نو;Ten,ٹین,دس')},
+{id:'col',t:'رنگ',e:'Red',w:P('Red,ریڈ,لال;Blue,بلو,نیلا;Green,گرین,ہرا;Yellow,یلو,پیلا;Black,بلیک,کالا;White,وائٹ,سفید;Pink,پنک,گلابی;Brown,براؤن,بھورا')},
+{id:'fam',t:'گھر والے',e:'Mom',w:P('Mother,مدر,ماں;Father,فادر,باپ;Brother,برادر,بھائی;Sister,سسٹر,بہن;Son,سن,بیٹا;Daughter,ڈاٹر,بیٹی;Grandfather,گرینڈ فادر,دادا / نانا;Friend,فرینڈ,دوست')},
+{id:'say',t:'روزمرہ جملے',e:'Talk',w:P('How are you?,ہاؤ آر یو؟,آپ کیسے ہیں؟;I am fine,آئی ایم فائن,میں ٹھیک ہوں;What is your name?,وٹ از یور نیم؟,آپ کا نام کیا ہے؟;My name is Ali,مائی نیم از علی,میرا نام علی ہے;I do not understand,آئی ڈونٹ انڈراسٹینڈ,میں سمجھا نہیں;How much is this?,ہاؤ مچ از دس؟,یہ کتنے کا ہے؟;Where is the bathroom?,وئیر از دی باتھ روم؟,غسل خانہ کہاں ہے؟;Please help me,پلیز ہیلپ می,براہِ کرم میری مدد کریں')}
+];
+let S={done:{}};
+try{S.done=JSON.parse(localStorage.getItem('eng-ur')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('eng-ur',JSON.stringify(S.done))}catch(e){}};
+const $=document.getElementById('app');
+const shuf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+const digits=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ — /g,', '));u.lang='en-US';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function home(){
+$.innerHTML='<h1>انگریزی سیکھیں</h1><p class="sub">اردو سے انگریزی، ایک ایک قدم۔ کوئی سبق چنیں۔</p>'+
+L.map((l,i)=>`<button class="lesson" data-i="${i}"><span class="badge en">${l.e}</span><span><b>${l.t}</b><small>${digits(l.w.length)} الفاظ${S.done[l.id]!=null?' · بہترین نتیجہ: '+digits(S.done[l.id])+'/'+digits(Math.min(8,l.w.length)):''}</small></span></button>`).join('');
+$.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>lesson(+b.dataset.i,'learn'));}
+function lesson(i,mode){
+const l=L[i];
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>${l.t}</b></div><div class="tabs" role="tablist"><button role="tab" aria-selected="${mode=='learn'}" id="t1">سیکھیں</button><button role="tab" aria-selected="${mode=='quiz'}" id="t2">آزمائیں</button></div><div id="body"></div>`;
+$.querySelector('#back').onclick=home;$.querySelector('#t1').onclick=()=>lesson(i,'learn');$.querySelector('#t2').onclick=()=>lesson(i,'quiz');
+mode=='learn'?learn(l,0):quiz(l,i);}
+function learn(l,k){
+const w=l.w[k],b=document.getElementById('body');
+b.innerHTML=`<div class="card"><div class="big en">${w[0]}</div><div class="pron">${w[1]}</div><div class="mean">${w[2]}</div><button class="say" id="say">🔊 سنیں</button></div><div class="nav"><button id="nx" ${k==l.w.length-1?'disabled':''}>اگلا</button><button id="pv" ${k==0?'disabled':''}>پچھلا</button></div><div class="count">${digits(k+1)} / ${digits(l.w.length)}</div>`;
+b.querySelector('#say').onclick=()=>say(w[0]);
+b.querySelector('#nx').onclick=()=>learn(l,k+1);b.querySelector('#pv').onclick=()=>learn(l,k-1);}
+function quiz(l,li){
+const qs=shuf(l.w).slice(0,8),b=document.getElementById('body');let n=0,sc=0;
+function ask(){
+const q=qs[n],opts=shuf([q[2],...shuf(l.w.filter(x=>x[2]!==q[2])).slice(0,3).map(x=>x[2])]);
+b.innerHTML=`<div class="card"><div class="count" style="margin:0">سوال ${digits(n+1)} / ${digits(qs.length)}</div><div class="big en">${q[0]}</div><div class="pron">${q[1]}</div><button class="say" id="say">🔊 سنیں</button><p style="margin:8px 0 0">اس کا اردو مطلب کیا ہے؟</p></div><div id="o">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div><div id="f"></div>`;
+b.querySelector('#say').onclick=()=>say(q[0]);
+b.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+const right=btn.textContent===q[2];if(right)sc++;
+b.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(o.textContent===q[2])o.classList.add('ok')});
+if(!right)btn.classList.add('bad');
+b.querySelector('#f').innerHTML=`<p style="text-align:center;margin:8px 0 0;color:var(${right?'--ok':'--bad'})">${right?'بالکل درست!':'غلط۔ صحیح جواب اوپر سبز ہے۔'}</p><button class="primary" id="go">${n==qs.length-1?'نتیجہ دیکھیں':'اگلا سوال'}</button>`;
+b.querySelector('#go').onclick=()=>{n++;n<qs.length?ask():end()};});}
+function end(){
+if(S.done[l.id]==null||sc>S.done[l.id]){S.done[l.id]=sc;save()}
+b.innerHTML=`<div class="card"><div>آپ کا نتیجہ</div><div class="result">${digits(sc)} / ${digits(qs.length)}</div><p>${sc>=qs.length*.8?'شاباش! آپ نے بہت اچھا کیا۔':'اچھی کوشش۔ ایک بار پھر کارڈ دیکھیں اور دوبارہ آزمائیں۔'}</p></div><button class="primary" id="again">دوبارہ آزمائیں</button><button class="primary" id="rev" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">کارڈ دوبارہ دیکھیں</button>`;
+b.querySelector('#again').onclick=()=>quiz(l,li);b.querySelector('#rev').onclick=()=>lesson(li,'learn');}
+ask();}
+L.push(
+{id:'day',lv:2,t:'دن اور وقت',e:'Day',w:P('Monday,منڈے,پیر;Tuesday,ٹیوزڈے,منگل;Wednesday,ویڈنزڈے,بدھ;Thursday,تھرسڈے,جمعرات;Friday,فرائیڈے,جمعہ;Saturday,سیٹرڈے,ہفتہ;Sunday,سنڈے,اتوار;Today,ٹوڈے,آج;Tomorrow,ٹومارو,آنے والا کل;Yesterday,یسٹرڈے,گزرا ہوا کل')},
+{id:'food',lv:2,t:'کھانا پینا',e:'Food',w:P('Bread,بریڈ,ڈبل روٹی;Rice,رائس,چاول;Milk,ملک,دودھ;Tea,ٹی,چائے;Chicken,چکن,مرغی کا گوشت;Fruit,فروٹ,پھل;Vegetable,ویجیٹیبل,سبزی;Salt,سالٹ,نمک;Sugar,شوگر,چینی;Water,واٹر,پانی')},
+{id:'body',lv:2,t:'جسم کے حصے',e:'Body',w:P('Head,ہیڈ,سر;Eye,آئی,آنکھ;Ear,ایئر,کان;Mouth,ماؤتھ,منہ;Hand,ہینڈ,ہاتھ;Leg,لیگ,ٹانگ;Heart,ہارٹ,دل;Stomach,سٹمک,پیٹ')},
+{id:'verb',lv:3,t:'عام افعال',e:'Do',w:P('Go,گو,جانا;Come,کم,آنا;Eat,ایٹ,کھانا;Drink,ڈرنک,پینا;Sleep,سلیپ,سونا;Read,ریڈ,پڑھنا;Write,رائٹ,لکھنا;Speak,سپیک,بولنا;Walk,واک,چلنا;Want,وانٹ,چاہنا')},
+{id:'feel',lv:3,t:'احساسات اور صفات',e:'Feel',w:P('Happy,ہیپی,خوش;Sad,سیڈ,اداس;Angry,اینگری,ناراض;Tired,ٹائرڈ,تھکا ہوا;Hungry,ہنگری,بھوکا;Big,بگ,بڑا;Small,سمال,چھوٹا;Hot,ہاٹ,گرم;Cold,کولڈ,ٹھنڈا;Good,گڈ,اچھا')},
+{id:'trip',lv:3,t:'سفر اور خریداری',e:'Trip',w:P('Where is the bus stop?,وئیر از دی بس سٹاپ؟,بس سٹاپ کہاں ہے؟;I want to buy this,آئی وانٹ ٹو بائے دس,میں یہ خریدنا چاہتا ہوں;It is too expensive,اٹ از ٹو ایکسپنسو,یہ بہت مہنگا ہے;Turn left,ٹرن لیفٹ,بائیں مڑیں;Turn right,ٹرن رائٹ,دائیں مڑیں;Go straight,گو سٹریٹ,سیدھا جائیں;I am lost,آئی ایم لاسٹ,میں راستہ بھول گیا;The bill please,دی بل پلیز,بل لائیے')}
+);
+L.push(
+{id:'home',lv:2,t:'گھر کی چیزیں',e:'Home',w:P('Door,ڈور,دروازہ;Window,ونڈو,کھڑکی;Table,ٹیبل,میز;Chair,چیئر,کرسی;Bed,بیڈ,بستر;Kitchen,کچن,باورچی خانہ;Room,روم,کمرہ;Light,لائٹ,روشنی;Fan,فین,پنکھا;Phone,فون,موبائل;Book,بک,کتاب;Bag,بیگ,تھیلا')},
+{id:'clo',lv:2,t:'کپڑے',e:'Wear',w:P('Shirt,شرٹ,قمیض;Trousers,ٹراؤزرز,پتلون;Shoes,شوز,جوتے;Socks,ساکس,جرابیں;Hat,ہیٹ,ٹوپی;Coat,کوٹ,کوٹ;Dress,ڈریس,لباس;Scarf,اسکارف,دوپٹا یا مفلر;Glasses,گلاسز,عینک;Watch,واچ,گھڑی;Belt,بیلٹ,پٹکا')},
+{id:'ani',lv:2,t:'جانور',e:'Pets',w:P('Cow,کاؤ,گائے;Horse,ہارس,گھوڑا;Sheep,شیپ,بھیڑ;Bird,برڈ,پرندہ;Elephant,ایلیفنٹ,ہاتھی;Monkey,منکی,بندر;Camel,کیمل,اونٹ;Rabbit,ریبٹ,خرگوش;Snake,سنیک,سانپ;Tiger,ٹائیگر,ببر شیر;Donkey,ڈونکی,گدھا;Bee,بی,شہد کی مکھی')},
+{id:'wea',lv:3,t:'موسم',e:'Sky',w:P('Sunny,سنی,دھوپ والا;Rainy,رینی,بارش والا;Windy,ونڈی,ہوا والا;Cloudy,کلاؤڈی,ابر آلود;Snow,سنو,برف باری;Storm,سٹارم,طوفان;Summer,سمر,گرمی کا موسم;Winter,ونٹر,سردی کا موسم;Spring,سپرنگ,بہار;Autumn,آٹم,خزاں;Season,سیزن,موسم;Weather,ویدر,موسم کا حال')},
+{id:'job',lv:3,t:'پیشے',e:'Job',w:P('Doctor,ڈاکٹر,معالج;Teacher,ٹیچر,استاد;Engineer,انجینئر,انجینئر;Driver,ڈرائیور,ڈرائیور;Farmer,فارمر,کسان;Police officer,پولیس آفسر,پولیس والا;Cook,کک,باورچی;Shopkeeper,شاپ کیپر,دکاندار;Nurse,نرس,نرس;Lawyer,لایر,وکیل;Tailor,ٹیلر,درزی;Pilot,پائلٹ,پائلٹ')},
+{id:'plc',lv:3,t:'جگہیں',e:'Place',w:P('School,سکول,مدرسہ;Hospital,ہاسپٹل,ہسپتال;Market,مارکیٹ,بازار;Mosque,ماسک,مسجد;Park,پارک,باغ;Bank,بینک,بینک;Airport,ایئرپورٹ,ہوائی اڈا;Station,اسٹیشن,اسٹیشن;Street,سٹریٹ,گلی;City,سٹی,شہر;Village,ولیج,گاؤں;Office,آفس,دفتر')},
+{id:'hlt',lv:4,t:'صحت',e:'Health',w:P('Fever,فیور,بخار;Headache,ہیڈیک,سر درد;Cough,کف,کھانسی;Medicine,میڈسن,دوا;Pain,پین,درد;Blood,بلڈ,خون;Injury,انجری,چوٹ;Healthy,ہیلدی,صحت مند;Sick,سک,بیمار;Rest,ریسٹ,آرام;Pharmacy,فارمیسی,دوا خانہ;Ambulance,ایمبیولنس,ایمبیولنس')},
+{id:'opp',lv:4,t:'اضداد',e:'Up/Down',w:P('Up,اپ,اوپر;Down,ڈاؤن,نیچے;Open,اوپن,کھولنا;Close,کلوز,بند کرنا;Easy,ایزی,آسان;Difficult,ڈفیکلٹ,مشکل;Fast,فاسٹ,تیز;Slow,سلو,آہستہ;Old,اولڈ,پرانا;New,نیو,نیا;Early,ارلی,جلدی;Late,لیٹ,دیر سے')},
+{id:'wrk',lv:4,t:'دفتر اور صحت کے جملے',e:'Work',w:P('I work in an office,آئی ورک ان این آفس,میں دفتر میں کام کرتا ہوں;What time is the meeting?,وٹ ٹائم از دی میٹنگ؟,میٹنگ کتنے بجے ہے؟;Can you help me?,کین یو ہیلپ می؟,کیا آپ میری مدد کر سکتے ہیں؟;I am sorry I am late,آئی ایم سوری آئی ایم لیٹ,معاف کیجیے میں دیر سے آیا;Please send me an email,پلیز سینڈ می این ای میل,براہِ کرم مجھے ای میل بھیجیں;I will do it today,آئی ول ڈو اٹ ٹوڈے,میں یہ آج کر دوں گا;Do you speak English?,ڈو یو سپیک انگلش؟,کیا آپ انگریزی بولتے ہیں؟;Could you repeat that?,کڈ یو ریپیٹ دیٹ؟,کیا آپ دہرا سکتے ہیں؟;I need a doctor,آئی نیڈ اے ڈاکٹر,مجھے ڈاکٹر چاہیے;I have a fever,آئی ہیو اے فیور,مجھے بخار ہے')},
+{id:'vb2',lv:5,t:'ایڈوانس افعال',e:'Verb+',w:P('Begin,بیگن,شروع کرنا;Finish,فنش,ختم کرنا;Remember,ریممبر,یاد رکھنا;Forget,فارگیٹ,بھولنا;Understand,انڈراسٹینڈ,سمجھنا;Believe,بلیو,یقین کرنا;Decide,ڈیسائیڈ,فیصلہ کرنا;Choose,چوز,چننا;Build,بلڈ,بنانا;Learn,لرن,سیکھنا;Teach,ٹیچ,سکھانا;Wait,ویٹ,انتظار کرنا')},
+{id:'ad2',lv:5,t:'مزید صفات',e:'Adj+',w:P('Beautiful,بیوٹی فل,خوبصورت;Important,امپورٹنٹ,اہم;Dangerous,ڈینجرس,خطرناک;Famous,فیمس,مشہور;Honest,آنسٹ,ایماندار;Kind,کائنڈ,مہربان;Clever,کلیور,ہوشیار;Lazy,لیزی,سست;Brave,بریو,بہادر;Rich,رچ,امیر;Poor,پور,غریب;Quiet,کوائٹ,خاموش')},
+{id:'ph5',lv:5,t:'روانی کے جملے',e:'Talk+',w:P('I think that is a good idea,آئی تھنک دیٹ از اے گڈ آئیڈیا,میرے خیال میں یہ اچھا خیال ہے;I do not agree,آئی ڈو ناٹ اگری,میں متفق نہیں ہوں;Could you speak slowly?,کڈ یو سپیک سلولی؟,کیا آپ آہستہ بولیں گے؟;What does this word mean?,وٹ ڈز دس ورڈ مین؟,اس لفظ کا مطلب کیا ہے؟;I would like to learn more,آئی ووڈ لائک ٹو لرن مور,میں مزید سیکھنا چاہتا ہوں;It depends on the weather,اٹ ڈیپنڈز آن دی ویدر,یہ موسم پر منحصر ہے;Let me think about it,لیٹ می تھنک اباؤٹ اٹ,مجھے اس پر سوچنے دیں;I am looking forward to it,آئی ایم لوکنگ فارورڈ ٹو اٹ,مجھے اس کا انتظار ہے;Nice talking to you,نائس ٹاکنگ ٹو یو,آپ سے بات کر کے اچھا لگا;See you tomorrow,سی یو ٹومارو,کل ملتے ہیں')}
+);
+L.push(
+{id:'num2',lv:2,t:'بڑے نمبر',e:'100',w:P('Eleven,الیون,گیارہ;Twelve,ٹویلو,بارہ;Fifteen,ففٹین,پندرہ;Twenty,ٹوینٹی,بیس;Thirty,تھرٹی,تیس;Fifty,ففٹی,پچاس;Hundred,ہنڈرڈ,سو;Thousand,تھاؤزنڈ,ہزار;Million,ملین,دس لاکھ;First,فرسٹ,پہلا;Half,ہاف,آدھا;Zero,زیرو,صفر')},
+{id:'tim',lv:2,t:'وقت',e:'Time',w:P('Minute,منٹ,منٹ;Hour,آور,گھنٹہ;Day,ڈے,دن;Week,ویک,ہفتہ;Month,منتھ,مہینہ;Year,ایئر,سال;Morning,مارننگ,صبح;Afternoon,آفٹرنون,دوپہر;Evening,ایوننگ,شام;Night,نائٹ,رات;Now,ناؤ,ابھی;Always,آلویز,ہمیشہ')},
+{id:'trn',lv:2,t:'سواری',e:'Ride',w:P('Bus,بس,بس;Train,ٹرین,ریل گاڑی;Car,کار,کار;Bicycle,بائیسکل,سائیکل;Motorcycle,موٹر سائیکل,موٹر سائیکل;Plane,پلین,ہوائی جہاز;Ship,شپ,بحری جہاز;Taxi,ٹیکسی,ٹیکسی;Road,روڈ,سڑک;Ticket,ٹکٹ,ٹکٹ;Traffic,ٹریفک,ٹریفک;Bridge,برج,پل')},
+{id:'prn',lv:2,t:'ضمیر اور سوال',e:'I/You',w:P('I,آئی,میں;You,یو,آپ یا تم;He,ہی,وہ (مرد);She,شی,وہ (عورت);We,وی,ہم;They,دے,وہ لوگ;What,وٹ,کیا;Where,وئیر,کہاں;When,وین,کب;Who,ہو,کون;Why,وائی,کیوں;How,ہاؤ,کیسے')},
+{id:'cw',lv:2,t:'عام ربطی الفاظ',e:'And',w:P('And,اینڈ,اور;But,بٹ,لیکن;Because,بی کاز,کیونکہ;Or,آر,یا;So,سو,اس لیے;If,اف,اگر;Also,آلسو,بھی;Very,ویری,بہت;Too,ٹو,حد سے زیادہ;Again,اگین,دوبارہ;Maybe,میبی,شاید;Never,نیور,کبھی نہیں')},
+{id:'sch',lv:3,t:'سکول اور پڑھائی',e:'Study',w:P('Student,سٹوڈنٹ,طالب علم;Class,کلاس,جماعت;Lesson,لیسن,سبق;Homework,ہوم ورک,گھر کا کام;Exam,ایگزام,امتحان;Pencil,پنسل,پنسل;Notebook,نوٹ بک,کاپی;Board,بورڈ,تختہ;Question,کوئسچن,سوال;Answer,آنسر,جواب;Library,لائبریری,کتب خانہ;Dictionary,ڈکشنری,لغت')},
+{id:'shp',lv:3,t:'خریداری اور پیسہ',e:'Pay',w:P('Money,منی,پیسہ;Price,پرائس,قیمت;Cheap,چیپ,سستا;Shop,شاپ,دکان;Buy,بائے,خریدنا;Sell,سیل,بیچنا;Pay,پے,ادا کرنا;Cash,کیش,نقد رقم;Discount,ڈسکاؤنٹ,رعایت;Change,چینج,ریزگاری;Customer,کسٹمر,گاہک;Receipt,رسیٹ,رسید')},
+{id:'kit',lv:3,t:'برتن اور باورچی خانہ',e:'Cook',w:P('Cup,کپ,پیالہ;Plate,پلیٹ,طشتری;Spoon,سپون,چمچ;Fork,فورک,کانٹا;Knife,نائف,چھری;Glass,گلاس,گلاس;Bowl,باؤل,کٹورا;Pot,پاٹ,ہانڈی;Pan,پین,کڑاہی;Oven,اوون,تندور;Fridge,فرج,فریج;Stove,سٹوو,چولہ')},
+{id:'rel',lv:3,t:'رشتے اور لوگ',e:'Kin',w:P('Uncle,انکل,چچا یا ماموں;Aunt,آنٹی,خالہ یا پھپھی;Cousin,کزن,کزن;Husband,ہسبنڈ,شوہر;Wife,وائف,بیوی;Baby,بے بی,بچہ;Boy,بوائے,لڑکا;Girl,گرل,لڑکی;Man,مین,آدمی;Woman,وومن,عورت;Neighbor,نیبر,پڑوسی;Guest,گیسٹ,مہمان')},
+{id:'nat',lv:4,t:'قدرت',e:'Nature',w:P('River,ریور,دریا;Mountain,ماؤنٹین,پہاڑ;Sea,سی,سمندر;Forest,فارسٹ,جنگل;Flower,فلاور,پھول;Star,سٹار,ستارہ;Sky,سکائی,آسمان;Earth,ارتھ,زمین;Fire,فائر,آگ;Stone,سٹون,پتھر;Island,آئی لینڈ,جزیرہ;Desert,ڈیزرٹ,صحرا')},
+{id:'hob',lv:4,t:'کھیل اور شوق',e:'Fun',w:P('Cricket,کرکٹ,کرکٹ;Football,فٹ بال,فٹ بال;Game,گیم,کھیل;Music,میوزک,موسیقی;Song,سانگ,گانا;Movie,مووی,فلم;Picture,پکچر,تصویر;Swim,سوئم,تیرنا;Run,رن,دوڑنا;Dance,ڈانس,ناچنا;Garden,گارڈن,باغیچہ;Hobby,ہابی,شوق')},
+{id:'tec',lv:4,t:'ٹیکنالوجی',e:'Tech',w:P('Computer,کمپیوٹر,کمپیوٹر;Internet,انٹرنیٹ,انٹرنیٹ;Email,ای میل,برقی خط;Screen,سکرین,سکرین;Keyboard,کی بورڈ,کی بورڈ;Password,پاس ورڈ,خفیہ لفظ;Message,میسج,پیغام;Camera,کیمرہ,کیمرہ;Battery,بیٹری,بیٹری;Charger,چارجر,چارجر;Website,ویب سائٹ,ویب سائٹ;Download,ڈاؤن لوڈ,ڈاؤن لوڈ کرنا')},
+{id:'biz',lv:5,t:'کاروبار اور نوکری',e:'Biz',w:P('Company,کمپنی,کمپنی;Manager,مینیجر,منیجر;Salary,سیلری,تنخواہ;Meeting,میٹنگ,اجلاس;Contract,کانٹریکٹ,معاہدہ;Profit,پرافٹ,منافع;Report,رپورٹ,رپورٹ;Project,پروجیکٹ,منصوبہ;Deadline,ڈیڈ لائن,آخری تاریخ;Interview,انٹرویو,انٹرویو;Experience,ایکسپیرینس,تجربہ;Skill,سکل,ہنر')},
+{id:'soc',lv:5,t:'ملک اور معاشرہ',e:'World',w:P('Government,گورنمنٹ,حکومت;Law,لا,قانون;Election,الیکشن,انتخاب;Country,کنٹری,ملک;Peace,پیس,امن;War,وار,جنگ;News,نیوز,خبریں;Freedom,فریڈم,آزادی;Culture,کلچر,ثقافت;History,ہسٹری,تاریخ;Education,ایجوکیشن,تعلیم;Society,سوسائٹی,معاشرہ')}
+);
+L.push(
+{id:'dir',lv:3,t:'سمتیں اور مقام',e:'N/S',w:P('North,نارتھ,شمال;South,ساؤتھ,جنوب;East,ایسٹ,مشرق;West,ویسٹ,مغرب;Left,لیفٹ,بایاں;Right,رائٹ,دایاں;Straight,سٹریٹ,سیدھا;Near,نیئر,قریب;Far,فار,دور;Here,ہیئر,یہاں;There,دیئر,وہاں;Behind,بی ہائنڈ,پیچھے;In front of,اِن فرنٹ آف,سامنے;Next to,نیکسٹ ٹو,برابر میں')},
+{id:'plc2',lv:3,t:'مزید جگہیں',e:'Place+',w:P('Hotel,ہوٹل,ہوٹل;Restaurant,ریسٹورنٹ,ریستوران;Shopping mall,شاپنگ مال,بڑا بازار;Cinema,سنیما,سنیما گھر;Post office,پوسٹ آفس,ڈاک خانہ;Police station,پولیس سٹیشن,تھانہ;Bus stop,بس سٹاپ,بس اڈہ;Petrol pump,پیٹرول پمپ,پیٹرول پمپ;Museum,میوزیم,عجائب گھر;University,یونیورسٹی,جامعہ;Factory,فیکٹری,کارخانہ;Toilet,ٹوائلٹ,غسل خانہ')},
+{id:'road',lv:4,t:'سڑک اور راستہ',e:'Road',w:P('Corner,کارنر,موڑ;Crossing,کراسنگ,گزرگاہ;Traffic light,ٹریفک لائٹ,اشارہ;Roundabout,راؤنڈ اباؤٹ,گول چکر;Sign,سائن,نشان;Map,میپ,نقشہ;Address,ایڈریس,پتہ;Distance,ڈسٹنس,فاصلہ;Parking,پارکنگ,گاڑی کھڑی کرنے کی جگہ;Pavement,پیومنٹ,فٹ پاتھ;Highway,ہائی وے,شاہراہ;Entrance,انٹرنس,داخلی راستہ;Exit,ایگزٹ,باہر نکلنے کا راستہ')},
+{id:'dph',lv:4,t:'راستہ پوچھنے کے جملے',e:'Ask',w:P('Excuse me where is the station?,ایکسکیوز می وئیر از دی اسٹیشن؟,معاف کیجیے اسٹیشن کہاں ہے؟;How do I get to the airport?,ہاؤ ڈو آئی گیٹ ٹو دی ایئرپورٹ؟,میں ہوائی اڈے کیسے پہنچوں؟;Is it far from here?,از اٹ فار فرام ہیئر؟,کیا یہ یہاں سے دور ہے؟;It is five minutes on foot,اٹ از فائیو منٹس آن فٹ,پیدل پانچ منٹ کا راستہ ہے;Go straight and turn left,گو سٹریٹ اینڈ ٹرن لیفٹ,سیدھا جائیں اور بائیں مڑیں;It is next to the bank,اٹ از نیکسٹ ٹو دی بینک,یہ بینک کے برابر میں ہے;Cross the road,کراس دی روڈ,سڑک پار کریں;Can you show me on the map?,کین یو شو می آن دی میپ؟,کیا آپ مجھے نقشے پر دکھا سکتے ہیں؟;Where can I find a taxi?,وئیر کین آئی فائنڈ اے ٹیکسی؟,مجھے ٹیکسی کہاں ملے گی؟;I think I am lost,آئی تھنک آئی ایم لاسٹ,میرا خیال ہے میں راستہ بھول گیا;Is this the right way?,از دس دی رائٹ وے؟,کیا یہ صحیح راستہ ہے؟')},
+{id:'geo',lv:5,t:'جغرافیہ',e:'Geo',w:P('Continent,کانٹی نینٹ,براعظم;Ocean,اوشن,بحر;Lake,لیک,جھیل;Valley,ویلی,وادی;Hill,ہل,ٹیلہ;Coast,کوسٹ,ساحل;Border,بارڈر,سرحد;Capital,کیپیٹل,دارالحکومت;Province,پروونس,صوبہ;Area,ایریا,علاقہ;Local,لوکل,مقامی;Foreign,فارن,غیر ملکی;Abroad,ابراڈ,بیرونِ ملک;Tourist,ٹورسٹ,سیاح')}
+);
+const LV=['بنیادی','درمیانہ','اعلیٰ','ایڈوانس','ماہر'];
+const LV_=['بنیادی','درمیانہ','اعلیٰ'];
+const G=[
+['Am, Is, Are','be','I کے ساتھ am، he/she/it اور ایک چیز کے ساتھ is، اور you/we/they یا کئی چیزوں کے ساتھ are آتا ہے۔','I am a student.|میں طالب علم ہوں۔;She is happy.|وہ خوش ہے۔;They are friends.|وہ دوست ہیں۔','He ___ my brother.|am/is/are|1;We ___ ready.|am/is/are|2'],
+['A, An, The','a','a اور an کسی ایک عام چیز کے لیے ہیں۔ جس لفظ کی آواز a, e, i, o, u سے شروع ہو اس سے پہلے an لگتا ہے۔ the کسی خاص، جانی پہچانی چیز کے لیے ہے۔','a book|ایک کتاب;an apple|ایک سیب;the sun|سورج','I eat ___ orange.|a/an/the|1;___ moon is bright.|A/An/The|2'],
+['Parts of Speech','Noun','آٹھ اقسام: Noun (اسم: boy, city)، Pronoun (ضمیر: he, they)، Verb (فعل: run, eat)، Adjective (صفت: big, red)، Adverb (حال: quickly, here)، Preposition (حرفِ جار: in, on)، Conjunction (حرفِ عطف: and, but)، Interjection (ندائیہ: Oh! Wow!)۔','The small boy runs quickly.|چھوٹا لڑکا تیز دوڑتا ہے۔ (small صفت، runs فعل، quickly حال)','In a red car, red is a ___.|noun/adjective/verb|1;In She sings well, sings is a ___.|verb/adverb/noun|0'],
+['Present Tenses','Now','Simple: V1 یا V1+s (عادت/سچائی)۔ Continuous: am/is/are + V-ing (ابھی ہو رہا ہے)۔ Perfect: have/has + V3 (ابھی مکمل ہوا)۔ Perfect Continuous: have/has been + V-ing (کچھ وقت سے جاری ہے)۔','She plays cricket.|وہ کرکٹ کھیلتی ہے۔;She is playing now.|وہ اب کھیل رہی ہے۔;She has played.|وہ کھیل چکی ہے۔;She has been playing for an hour.|وہ ایک گھنٹے سے کھیل رہی ہے۔','He ___ tea every morning.|drink/drinks/drinking|1;They ___ football now.|play/are playing/played|1'],
+['Past Tenses','Was','Simple: V2 (گزرا کام)۔ Continuous: was/were + V-ing (اس وقت ہو رہا تھا)۔ Perfect: had + V3 (دو گزرے کاموں میں پہلے ہوا)۔ Perfect Continuous: had been + V-ing۔','I watched a film.|میں نے فلم دیکھی۔;I was watching a film.|میں فلم دیکھ رہا تھا۔;I had watched it before.|میں اسے پہلے دیکھ چکا تھا۔;I had been watching for two hours.|میں دو گھنٹے سے دیکھ رہا تھا۔','Yesterday I ___ to the market.|go/went/gone|1;She ___ cooking when I came.|was/were/is|0'],
+['Future Tenses','Will','Simple: will + V1۔ Continuous: will be + V-ing۔ Perfect: will have + V3۔ Perfect Continuous: will have been + V-ing۔','I will call you.|میں آپ کو فون کروں گا۔;I will be working at 5.|میں پانچ بجے کام کر رہا ہوں گا۔;I will have finished.|میں ختم کر چکا ہوں گا۔','I ___ call you tomorrow.|will/was/did|0;By June he ___ finished.|will have/has/had|0'],
+['Active and Passive','By','Active میں کرنے والا اہم ہوتا ہے، Passive میں کام۔ فارمولا: Object + be (is/was/will be) + V3 + by Subject۔','Ali writes a letter.|علی خط لکھتا ہے۔;A letter is written by Ali.|خط علی کے ذریعے لکھا جاتا ہے۔;The cake was eaten.|کیک کھایا گیا۔','The door ___ by him.|opened/was opened/opens|1;English ___ here.|speaks/is spoken/spoke|1'],
+['Modal Verbs','Can','can (سکنا)، must (لازمی)، should (چاہیے)، may (اجازت/شاید)۔ ان کے بعد فعل کی پہلی شکل آتی ہے۔','I can swim.|میں تیر سکتا ہوں۔;You must stop.|آپ کو رکنا ہی ہوگا۔;We should study.|ہمیں پڑھنا چاہیے۔;May I come in?|کیا میں اندر آ سکتا ہوں؟','She can ___ English.|speaks/speak/speaking|1;You ___ wear a seatbelt. (لازمی)|must/may/can|0'],
+['Questions','Wh?','What (کیا)، Where (کہاں)، When (کب)، Who (کون)، Why (کیوں)، How (کیسے)۔ ترتیب: Question word + helping verb + subject + verb۔','Where do you live?|آپ کہاں رہتے ہیں؟;Why is he late?|وہ دیر سے کیوں ہے؟','___ is your name?|What/Where/When|0;___ do you live? (کہاں)|Who/Where/Why|1'],
+['Prepositions','In','in (اندر)، on (اوپر)، at (خاص جگہ یا وقت پر)، under (نیچے)، near (قریب)، between (درمیان)۔','The book is on the table.|کتاب میز پر ہے۔;I wake up at 6.|میں چھ بجے اٹھتا ہوں۔','The cat is ___ the box. (اندر)|in/on/at|0;See you ___ 5 oclock.|in/at/on|1'],
+['If Sentences','If','If + Present, will + V1 (ممکن بات)۔ If + Past, would + V1 (فرضی بات)۔','If it rains, I will stay home.|اگر بارش ہوئی تو میں گھر رہوں گا۔;If I were rich, I would travel.|اگر میں امیر ہوتا تو سفر کرتا۔','If you study, you ___ pass.|will/would/did|0;If I ___ a bird, I would fly.|am/were/will be|1']
+];
+const T=[
+{t:'نئے شخص سے ملنا',e:'Hi',d:['Hello! What is your name?|ہیلو! آپ کا نام کیا ہے؟|My name is Ali.|میرا نام علی ہے۔|It is Monday.|آج پیر ہے۔|I am a doctor.|میں ڈاکٹر ہوں۔','Nice to meet you. Where are you from?|آپ سے مل کر خوشی ہوئی۔ آپ کہاں سے ہیں؟|I am from Pakistan.|میں پاکستان سے ہوں۔|I am eating rice.|میں چاول کھا رہا ہوں۔|Yes, please.|جی ہاں، براہِ کرم۔','How are you today?|آج آپ کیسے ہیں؟|I am fine, thank you.|میں ٹھیک ہوں، شکریہ۔|My name is Ali.|میرا نام علی ہے۔|Goodbye.|خدا حافظ۔']},
+{t:'دکان میں',e:'Shop',d:['Welcome! Can I help you?|خوش آمدید! کیا میں مدد کروں؟|I want to buy a shirt.|مجھے قمیض خریدنی ہے۔|I am a teacher.|میں استاد ہوں۔|Good night.|شب بخیر۔','This shirt is ten dollars.|یہ قمیض دس ڈالر کی ہے۔|It is too expensive.|یہ بہت مہنگی ہے۔|I am sleeping.|میں سو رہا ہوں۔|It is a nice day.|آج اچھا دن ہے۔','Here is your shirt.|یہ لیجیے آپ کی قمیض۔|Thank you very much.|بہت شکریہ۔|Turn left.|بائیں مڑیں۔|I am hungry.|میں بھوکا ہوں۔']},
+{t:'ریستوران میں',e:'Eat',d:['What would you like to drink?|آپ کیا پینا پسند کریں گے؟|Tea, please.|چائے، براہِ کرم۔|I am from Lahore.|میں لاہور سے ہوں۔|He is my brother.|وہ میرا بھائی ہے۔','Would you like some food?|کیا آپ کچھ کھائیں گے؟|Yes, I would like rice.|جی، مجھے چاول چاہییں۔|Yes, I am a doctor.|جی، میں ڈاکٹر ہوں۔|It is Friday.|آج جمعہ ہے۔','Anything else?|کچھ اور؟|No, thank you. The bill, please.|نہیں شکریہ۔ بل لائیے۔|Good morning.|صبح بخیر۔|My name is Ali.|میرا نام علی ہے۔']},
+{t:'راستہ پوچھنا',e:'Map',d:['Excuse me, can I help you?|معاف کیجیے، کیا میں مدد کروں؟|Yes, where is the bus stop?|جی، بس سٹاپ کہاں ہے؟|Yes, I like red.|جی، مجھے لال پسند ہے۔|I am hungry.|میں بھوکا ہوں۔','Go straight, then turn left.|سیدھا جائیں، پھر بائیں مڑیں۔|Thank you for your help.|آپ کی مدد کا شکریہ۔|I am a student.|میں طالب علم ہوں۔|It is Friday.|آج جمعہ ہے۔','You are welcome. Goodbye!|کوئی بات نہیں۔ خدا حافظ!|Goodbye! Have a nice day.|خدا حافظ! آپ کا دن اچھا گزرے۔|My name is Ali.|میرا نام علی ہے۔|I do not know.|مجھے معلوم نہیں۔']}
+];
+let tab='les';
+const SA=P('big,بڑا,large,small;small,چھوٹا,little,big;happy,خوش,glad,sad;sad,اداس,unhappy,happy;fast,تیز,quick,slow;slow,آہستہ,-,fast;hot,گرم,warm,cold;cold,ٹھنڈا,cool,hot;easy,آسان,simple,difficult;difficult,مشکل,hard,easy;start,شروع کرنا,begin,stop;finish,ختم کرنا,end,begin;buy,خریدنا,purchase,sell;rich,امیر,wealthy,poor;clever,ہوشیار,smart,stupid;beautiful,خوبصورت,pretty,ugly;angry,ناراض,mad,calm;tired,تھکا ہوا,exhausted,energetic;quiet,خاموش,silent,loud;brave,بہادر,courageous,afraid;strong,مضبوط,powerful,weak;clean,صاف,tidy,dirty;old,پرانا,ancient,new;right,صحیح,correct,wrong;kind,مہربان,nice,cruel');
+function syn(m){
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>مترادف و متضاد</b></div><div id="body"></div>`;
+$.querySelector('#back').onclick=()=>{tab='syn';home()};
+const b=document.getElementById('body');
+if(m=='s'){
+b.innerHTML=`<p class="sub" style="margin:0">ہم معنی لفظ ایک جیسا مطلب دیتا ہے، متضاد اس کا الٹا۔ لکھتے وقت ان سے جملے اور بھی آسان ہو جاتے ہیں۔</p>`+SA.map(w=>`<div class="ex"><b class="en" style="font-size:1.25rem">${w[0]}</b> <small>${w[1]}</small> <button class="say" data-t="${w[0]}" style="margin:0 6px;padding:0 12px">🔊</button><div class="en">${w[2]!='-'?'<small>ہم معنی:</small> = '+w[2]:''}${w[3]!='-'?' &nbsp; <small>متضاد:</small> ≠ '+w[3]:''}</div></div>`).join('')+'<button class="primary" id="qz">آزمائش کریں</button>';
+b.querySelectorAll('.say').forEach(x=>x.onclick=()=>say(x.dataset.t));
+b.querySelector('#qz').onclick=()=>syn('q');return}
+const run=()=>{const qs=[];SA.forEach(w=>{if(w[2]!='-')qs.push([w,1]);if(w[3]!='-')qs.push([w,0])});
+mcq(b,shuf(qs).slice(0,8).map(([w,sy])=>{const ans=sy?w[2]:w[3],ban=[w[0],w[2],w[3]],o=shuf([ans,...shuf(SA.map(x=>x[0]).filter(x=>!ban.includes(x))).slice(0,2)]);
+return{h:`<div class="en" style="font-size:1.5rem;font-weight:700;margin:8px 0">${w[0]}</div><div>${w[1]}</div><p style="margin:6px 0 0">${sy?'ہم معنی لفظ چنیں':'متضاد (الٹا) لفظ چنیں'}</p>`,o:o.map(t=>[t]),a:o.indexOf(ans)}}),'y',run,()=>{tab='syn';home()})};
+run();}
+const EXTRA=[
+[/ name s | call me | i am called | this is /,/ live in | born in | come from | belong to /,/ i m a | i m an | i teach | my job | my profession | i am studying | i am working | i am employed | i do business /],
+[/ apologi[sz]e | apology | pardon | excuse me | forgive | regret | unfortunately /,/ cant | am unable | unable | not be able | won t | will not | not come | not available | have to miss | cannot /,/ next day | the next day /],
+[/ pardon | kindly | sorry | thank | thanks /,/ check | receipt | pay | payment /,/ i need | give me | bring me | i d like | could you | can you | may we | we would like | we want | will you /],
+[/ pardon | hello | hi | hey /,/ which way | how do i get | how can i get | direction | directions | way to | how to reach | how to get /,/ bus station | bus stand | bus /],
+[/ can you join | join me | invite | please join | how about | are you free | let s | shall we | care for | will you /,/ chai | coffee | drink | refreshment /,/ night | afternoon | morning | pm | later | this | now | sunday | weekend | at /],
+[/ (dad|mom|mum|parents|grandfather|grandmother|uncle|aunt|cousin|sibling|siblings|father|mother|brother|sister) .* (dad|mom|mum|parents|grandfather|grandmother|uncle|aunt|cousin|sibling|siblings|father|mother|brother|sister|son|daughter) /,/ s | m | was | were | work | works | live | lives /,/ our | his | her | their /],
+[/ thanks | grateful | appreciate | cheers /,/ assist | support | aid | kindness | favour | favor | advice /,/ thanks a lot | really | greatly | deeply | many | truly | sincerely | lots | thousand /],
+[/ i (start|leave|take|sleep|walk|pray|cook|clean|play|watch|brush|finish|reach|return|come|drive|meet|wash|do) /,/ daily | each day | every morning | every evening | usually | always | at night | afternoon | morning | evening | early | late | pm /,/ later | next | before | also | afterwards | finally | first | when | while | but /]
+];
+const today=()=>new Date().toISOString().slice(0,10),yday=()=>new Date(Date.now()-864e5).toISOString().slice(0,10);
+const MSG=[
+['اپنا تعارف کرائیں: نام، کہاں سے ہیں، اور آپ کیا کرتے ہیں۔','Hello. My name is Ali. I am from Lahore. I am a student.',[['اپنا نام (My name is…)',/ name is /],['کہاں سے (from)',/ from /],['پیشہ (I am a… / I work)',/ i am a | i am an | i work | i study /]]],
+['دوست کو لکھیں کہ آپ کل نہیں آ سکتے۔','Sorry. I can not come tomorrow.',[['معذرت (sorry)',/ sorry /],['نہیں آ سکتا (can not)',/ can not | cannot | can t | am not able /],['کل (tomorrow)',/ tomorrow /]]],
+['ریستوران میں بل مانگیں۔','Excuse me. Can I have the bill please?',[['شائستگی (please / excuse me)',/ please | excuse me /],['بل (bill)',/ bill /],['درخواست (can I / could I / I would like)',/ can i | could i | may i | i would like | i want /]]],
+['کسی سے بس سٹاپ کا راستہ پوچھیں۔','Excuse me. Where is the bus stop?',[['معذرت (excuse me)',/ excuse me | sorry /],['کہاں (where)',/ where /],['بس سٹاپ (bus stop)',/ bus stop /]]],
+['دوست کو آج شام چائے پر بلائیں۔','Would you like to have tea with me this evening?',[['دعوت (would you like / come)',/ would you like | do you want | come /],['چائے (tea)',/ tea /],['وقت (today / evening / tonight)',/ today | evening | tonight | tomorrow /]]],
+['اپنے گھر والوں کے بارے میں لکھیں۔','My father is a farmer. My mother is a teacher. I have one brother.',[['کم از کم دو رشتے (father mother brother…)',/ (father|mother|brother|sister|son|daughter|wife|husband) .* (father|mother|brother|sister|son|daughter|wife|husband) /],['فعل (is / are / have)',/ is | are | have | has /],['لفظ my',/ my /]]],
+['کسی کی مدد کا شکریہ ادا کریں۔','Thank you very much for your help.',[['شکریہ (thank you)',/ thank /],['مدد (help)',/ help /],['بہت (very much / so much)',/ very much | so much | a lot /]]],
+['اپنے روزمرہ کے بارے میں لکھیں۔','I wake up at six. Then I eat breakfast and go to work.',[['I کے ساتھ فعل',/ i (wake|get|go|eat|work|study|have|drink|read) /],['وقت (at… / every day / in the morning)',/ at | every day | in the morning | in the evening /],['ربط (and / then / after)',/ and | then | after /]]]
+];
+function msg(i){
+const m=MSG[i];
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>پیغام لکھیں</b></div><div class="card" style="text-align:start"><p style="margin:0;font-size:1.2rem">${m[0]}</p><textarea class="inp en" id="ta" rows="4" autocapitalize="sentences" spellcheck="false" aria-label="English"></textarea><div id="f"></div></div><button class="primary" id="chk">جانچیں</button>`;
+$.querySelector('#back').onclick=()=>{tab='wri';home()};
+$.querySelector('#chk').onclick=()=>{
+const raw=$.querySelector('#ta').value.trim(),f=$.querySelector('#f');
+if(!raw){f.textContent='پہلے انگریزی میں کچھ لکھیں۔';return}
+const n=' '+raw.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ')+' ',r=m[2].map((x,j)=>[x[0],x[1].test(n)||!!(EXTRA[i]&&EXTRA[i][j]&&EXTRA[i][j].test(n))]),c=r.filter(x=>x[1]).length,good=/^[A-Z]/.test(raw)&&/[.!?]$/.test(raw);
+if(S.done['m'+i]==null||c>S.done['m'+i]){S.done['m'+i]=c;save()}
+f.innerHTML=r.map(x=>`<p style="margin:4px 0;color:var(${x[1]?'--ok':'--bad'})">${x[1]?'✓':'✗'} ${x[0]}</p>`).join('')+`<p style="margin:4px 0;color:var(--mute)">${good?'✓ جملہ درست شروع اور ختم ہوا۔':'بڑے حرف سے شروع کریں اور آخر میں . یا ? لگائیں۔'}</p><p style="margin:8px 0 0">نمونہ جواب:</p><div class="en" style="font-weight:700;color:var(--ok)">${m[1]}</div><button class="say" id="hear">🔊 سنیں</button>`;
+$.querySelector('#hear').onclick=()=>say(m[1]);
+const c2=$.querySelector('#chk');c2.textContent='دوبارہ لکھیں';c2.onclick=()=>msg(i);};}
+function daily(){
+const pool=POOL(),words=pool[pool.length-1].w,sent=pool.slice(0,-1).flatMap(s=>s.w),pk=(a,k)=>shuf(a.slice()).slice(0,k);
+const steps=[...pk(words,3).map(w=>['l',w]),...pk(words,3).map(w=>['w',w]),...pk(sent,3).map(w=>['s',w])];
+const R=window.SpeechRecognition||window.webkitSpeechRecognition,norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+let n=0,sc=0;
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>روزانہ مشق</b></div><div id="body"></div>`;
+$.querySelector('#back').onclick=()=>{speechSynthesis.cancel();tab='day';home()};
+const b=document.getElementById('body'),head=l=>`<div class="count" style="margin:0">${digits(n+1)} / ${digits(steps.length)} · ${l}</div>`;
+const nx=()=>{n++;n<steps.length?show():fin()};
+const fb=(ok,ex)=>{if(ok)sc++;b.querySelector('#f').innerHTML=`<p style="text-align:center;margin:8px 0;color:var(${ok?'--ok':'--bad'})">${ok?'درست!':'غلط'}</p>${ex||''}<button class="primary" id="nx">آگے</button>`;b.querySelector('#nx').onclick=nx};
+function show(){
+const [t,w]=steps[n];
+if(t=='l'){
+const o=shuf([w[2],...shuf(words.filter(x=>x[2]!==w[2])).slice(0,2).map(x=>x[2])]);
+b.innerHTML=`<div class="card">${head('سنیں')}<button class="say" id="hear" style="font-size:1.5rem;padding:8px 30px">🔊</button><p style="margin:8px 0 0">صحیح اردو مطلب چنیں</p></div>${o.map(x=>`<button class="opt">${x}</button>`).join('')}<div id="f"></div>`;
+b.querySelector('#hear').onclick=()=>say(w[0]);setTimeout(()=>say(w[0]),300);
+b.querySelectorAll('.opt').forEach(bt=>bt.onclick=()=>{const ok=bt.textContent==w[2];b.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.textContent==w[2])x.classList.add('ok')});if(!ok)bt.classList.add('bad');fb(ok,'<div class="en" style="text-align:center">'+w[0]+'</div>')});
+}else if(t=='w'){
+b.innerHTML=`<div class="card">${head('لکھیں')}<div style="font-size:1.4rem;margin-top:6px">${w[2]}</div><p style="margin:0;color:var(--mute)">اسے انگریزی میں لکھیں</p><button class="say" id="hear">🔊 سنیں</button><input class="inp en" id="in" autocapitalize="off" autocomplete="off" spellcheck="false" aria-label="English"><div id="f"></div></div><button class="primary" id="chk">جانچیں</button>`;
+b.querySelector('#hear').onclick=()=>say(w[0]);
+b.querySelector('#chk').onclick=()=>{const v=b.querySelector('#in').value,ok=norm(v).join(' ')==norm(w[0]).join(' ');b.querySelector('#in').disabled=true;b.querySelector('#chk').remove();fb(ok,ok?'':'<div class="en" style="font-weight:700;color:var(--ok)">'+w[0]+'</div>')};
+}else{
+b.innerHTML=`<div class="card">${head('بولیں')}<div class="big en" style="font-size:1.6rem">${w[0]}</div><div class="mean" style="font-size:1.1rem">${w[2]}</div><button class="say" id="hear">🔊 سنیں</button> <button class="say" id="mic">🎤 بولیں</button><div id="f" style="margin-top:10px"></div></div><button class="primary" id="sk" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">چھوڑیں</button>`;
+b.querySelector('#hear').onclick=()=>say(w[0]);b.querySelector('#sk').onclick=nx;
+b.querySelector('#mic').onclick=()=>{const f=b.querySelector('#f');
+if(!R){f.textContent='اس براؤزر میں مائیک دستیاب نہیں۔ چھوڑیں دبائیں۔';return}
+try{speechSynthesis.cancel();const r=new R();r.lang='en-US';f.textContent='سن رہا ہوں…';
+r.onresult=e=>{const hw=norm(e.results[0][0].transcript),tw=norm(w[0]),p=Math.round(tw.filter(x=>hw.includes(x)).length/tw.length*100);
+if(p>=70){sc++;f.innerHTML=`<b style="color:var(--ok)">${digits(p)}٪ — بہت خوب!</b><br><button class="primary" id="nx">آگے</button>`;b.querySelector('#nx').onclick=nx;b.querySelector('#sk').remove()}
+else f.innerHTML=tw.map(x=>`<span class="en" style="font-weight:700;color:var(${hw.includes(x)?'--ok':'--bad'})">${x}</span>`).join(' ')+'<br>دوبارہ کوشش کریں'};
+r.onerror=()=>{f.textContent='آواز سنائی نہیں دی۔ دوبارہ کوشش کریں۔'};r.start()}catch(e){f.textContent='مائیک شروع نہ ہو سکا۔'}};}}
+function fin(){
+const d=S.done.dlog||{s:0,last:''},t=today();
+if(d.last!=t){d.s=d.last==yday()?d.s+1:1;d.last=t}S.done.dlog=d;save();
+b.innerHTML=`<div class="card"><div>آج کی مشق مکمل</div><div class="result">${digits(sc)} / ${digits(steps.length)}</div><p>🔥 لگاتار ${digits(d.s)} دن</p></div><button class="primary" id="a">دوبارہ مشق</button>`;
+b.querySelector('#a').onclick=daily}
+show();}
+const REQ={2:[0,1],3:[3],4:[4],5:[5]},REQ_ALL=[0,1,3,4,5];
+const reqTxt=lv=>REQ[lv]?'لازمی گرامر (گرامر ٹیب): '+REQ[lv].map(g=>G[g][0]).join('، ')+' — پورے نمبر۔ ':'';
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const POOL=()=>[...SP(),{t:'انگریزی الفاظ (بے ترتیب)',e:'Words',w:shuf(L.filter(l=>l.id!='abc'&&!['say','trip','dph','wrk','ph5'].includes(l.id)).flatMap(l=>l.w)).slice(0,12)}];
+function lis(i){
+const s=POOL()[i];
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>${s.t}</b></div><div id="body"></div>`;
+$.querySelector('#back').onclick=()=>{speechSynthesis.cancel();tab='lis';home()};
+const run=()=>mcq(document.getElementById('body'),shuf(s.w.slice()).slice(0,8).map(w=>{const o=shuf([w[2],...shuf(s.w.filter(x=>x[2]!==w[2])).slice(0,2).map(x=>x[2])]);return{h:`<button class="say" data-t="${w[0]}" style="font-size:1.5rem;padding:8px 30px">🔊</button><p style="margin:8px 0 0">سنیں اور صحیح اردو مطلب چنیں</p>`,auto:w[0],ur:1,o:o.map(t=>[t]),a:o.indexOf(w[2])}}),'l'+i,run,()=>{tab='lis';home()});
+run();}
+function wri(i){
+const s=POOL()[i],qs=shuf(s.w.slice()).slice(0,8),norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);let n=0,ok=0;
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>${s.t}</b></div><div id="body"></div>`;
+$.querySelector('#back').onclick=()=>{speechSynthesis.cancel();tab='wri';home()};
+const b=document.getElementById('body');
+function ask(){
+const w=qs[n];let checked=false;
+b.innerHTML=`<div class="card"><div class="count" style="margin:0">${digits(n+1)} / ${digits(qs.length)}</div><div style="font-size:1.4rem;margin-top:6px">${w[2]}</div><p style="margin:0;color:var(--mute)">اسے انگریزی میں لکھیں</p><button class="say" id="hear">🔊 سنیں</button><input class="inp en" id="in" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="English"><div id="f"></div></div><button class="primary" id="chk">جانچیں</button>`;
+const inp=b.querySelector('#in');
+b.querySelector('#hear').onclick=()=>say(w[0]);
+const go=()=>{
+if(!checked){checked=true;const right=norm(w[0]).join(' ')==norm(inp.value).join(' ');if(right)ok++;
+b.querySelector('#f').innerHTML=`<p style="margin:10px 0 0;color:var(${right?'--ok':'--bad'})">${right?'بالکل درست!':'درست جواب:'}</p>`+(right?'':`<div class="en" style="font-size:1.3rem;font-weight:700;color:var(--ok)">${w[0]}</div><div class="en" style="color:var(--mute)">${esc(inp.value)||'—'}</div>`);
+inp.disabled=true;b.querySelector('#chk').textContent=n==qs.length-1?'نتیجہ دیکھیں':'آگے';}
+else{n++;n<qs.length?ask():end()}};
+b.querySelector('#chk').onclick=go;inp.onkeydown=e=>{if(e.key=='Enter')go()};inp.focus();}
+function end(){
+if(S.done['w'+i]==null||ok>S.done['w'+i]){S.done['w'+i]=ok;save()}
+b.innerHTML=`<div class="card"><div>آپ کا نتیجہ</div><div class="result">${digits(ok)} / ${digits(qs.length)}</div><p>${ok>=qs.length*.8?'شاباش! آپ کی املا اچھی ہے۔':'اچھی کوشش۔ 🔊 سن کر دوبارہ لکھیں۔'}</p></div><button class="primary" id="a">دوبارہ لکھیں</button>`;
+b.querySelector('#a').onclick=()=>wri(i)}
+ask();}
+const SP=()=>[
+{t:'راستہ پوچھنے کے جملے',e:'Map',w:L.find(l=>l.id=='dph').w},
+{t:'روزمرہ جملے',e:'Say',w:L.find(l=>l.id=='say').w},
+{t:'سفر اور خریداری',e:'Go',w:L.find(l=>l.id=='trip').w},
+{t:'گفتگو کے جوابات',e:'Chat',w:T.flatMap(s=>s.d.map(x=>{const f=x.split('|');return[f[2],'',f[3]]}))}
+];
+function speak(i){
+const s=SP()[i],R=window.SpeechRecognition||window.webkitSpeechRecognition,pass=new Set();let k=0;
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>${s.t}</b></div><p class="sub" style="margin-bottom:8px">پہلے 🔊 سنیں، پھر 🎤 دبا کر وہی جملہ انگریزی میں بولیں۔</p><div id="body"></div>`;
+$.querySelector('#back').onclick=()=>{speechSynthesis.cancel();tab='spk';home()};
+const b=document.getElementById('body');
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(Boolean);
+function show(){
+const w=s.w[k];
+b.innerHTML=`<div class="card"><div class="count" style="margin:0">${digits(k+1)} / ${digits(s.w.length)}</div><div class="big en" style="font-size:1.7rem">${w[0]}</div><div class="pron">${w[1]}</div><div class="mean" style="font-size:1.2rem">${w[2]}</div><button class="say" id="hear">🔊 سنیں</button> <button class="say" id="mic">🎤 بولیں</button><div id="res" style="margin-top:12px"></div></div><div class="nav"><button id="nx">${k==s.w.length-1?'ختم':'اگلا'}</button></div>`;
+const res=b.querySelector('#res');
+b.querySelector('#hear').onclick=()=>say(w[0]);
+b.querySelector('#nx').onclick=()=>{k++;k<s.w.length?show():finish()};
+b.querySelector('#mic').onclick=()=>{
+if(!R){res.textContent='اس براؤزر میں مائیک سے پہچان دستیاب نہیں۔ اینڈرائیڈ پر Chrome یا آئی فون پر Safari آزمائیں۔';return}
+try{speechSynthesis.cancel();const r=new R();r.lang='en-US';r.interimResults=false;
+res.textContent='سن رہا ہوں… بولیں';
+r.onresult=e=>{
+const heard=e.results[0][0].transcript,tw=norm(w[0]),hw=norm(heard),hit=tw.filter(x=>hw.includes(x)).length,pct=Math.round(hit/tw.length*100);
+if(pct>=70)pass.add(k);
+res.innerHTML=`<div>${tw.map(x=>`<span class="en" style="font-weight:700;color:var(${hw.includes(x)?'--ok':'--bad'})">${x}</span>`).join(' ')}</div><div style="color:var(--mute)">آپ نے کہا: <span class="en">${heard}</span></div><b>${digits(pct)}٪ — ${pct>=70?'بہت خوب!':'دوبارہ کوشش کریں۔ سبز الفاظ درست تھے، سرخ الفاظ دوبارہ بولیں۔'}</b>`};
+r.onerror=e=>{res.textContent=e.error=='not-allowed'?'مائیک کی اجازت دیں، پھر دوبارہ کوشش کریں۔':'آواز سنائی نہیں دی۔ دوبارہ کوشش کریں۔'};
+r.start();}catch(e){res.textContent='مائیک شروع نہ ہو سکا۔ دوبارہ کوشش کریں۔'}};}
+function finish(){
+if(S.done['p'+i]==null||pass.size>S.done['p'+i]){S.done['p'+i]=pass.size;save()}
+b.innerHTML=`<div class="card"><div>درست بولے گئے جملے</div><div class="result">${digits(pass.size)} / ${digits(s.w.length)}</div><p>${pass.size>=s.w.length*.7?'شاباش! آپ کا تلفظ اچھا ہے۔':'روزانہ مشق کریں، آپ بہتر ہوتے جائیں گے۔'}</p></div><button class="primary" id="a">دوبارہ مشق کریں</button>`;
+b.querySelector('#a').onclick=()=>speak(i)}
+show();}
+function mcq(b,items,id,again,back){
+let n=0,sc=0;
+(function ask(){
+const q=items[n];
+b.innerHTML=`<div class="card"><div class="count" style="margin:0">سوال ${digits(n+1)} / ${digits(items.length)}</div>${q.h}</div>${q.o.map((o,j)=>`<button class="opt" data-j="${j}"><span class="${q.ur?'':'en'}">${o[0]}</span>${o[1]?'<br><small>'+o[1]+'</small>':''}</button>`).join('')}<div id="f"></div>`;
+b.querySelectorAll('.say').forEach(x=>x.onclick=()=>say(x.dataset.t));if(q.auto)setTimeout(()=>say(q.auto),300);
+b.querySelectorAll('.opt').forEach(btn=>btn.onclick=()=>{
+const j=+btn.dataset.j,right=j==q.a;if(right){sc++;if(q.o[j][1])say(q.o[j][0])}
+b.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(k==q.a)o.classList.add('ok')});
+if(!right)btn.classList.add('bad');
+b.querySelector('#f').innerHTML=`<p style="text-align:center;margin:8px 0 0;color:var(${right?'--ok':'--bad'})">${right?'بالکل درست!':'غلط۔ صحیح جواب سبز ہے۔'}</p><button class="primary" id="go">${n==items.length-1?'نتیجہ دیکھیں':'آگے'}</button>`;
+b.querySelector('#go').onclick=()=>{n++;n<items.length?ask():end()};});
+})();
+function end(){
+if(S.done[id]==null||sc>S.done[id]){S.done[id]=sc;save()}
+b.innerHTML=`<div class="card"><div>آپ کا نتیجہ</div><div class="result">${digits(sc)} / ${digits(items.length)}</div><p>${sc>=items.length*.8?'شاباش! بہت اچھا۔':'اچھی کوشش۔ ایک بار پھر کوشش کریں۔'}</p></div><button class="primary" id="a">دوبارہ کوشش</button><button class="primary" id="r" style="background:var(--card);color:var(--ink);border:1px solid var(--line)">واپس</button>`;
+b.querySelector('#a').onclick=again;b.querySelector('#r').onclick=back;}
+}
+function gram(i){
+const g=G[i];
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b class="en">${g[0]}</b></div><div id="body"><div class="card" style="text-align:start"><p style="margin:0">${g[2]}</p>${g[3].split(';').map(x=>{const f=x.split('|');return `<div class="ex"><div class="en">${f[0]}</div><small>${f[1]}</small></div>`}).join('')}</div><button class="primary" id="go">مشق کریں</button></div>`;
+const b=document.getElementById('body');
+$.querySelector('#back').onclick=()=>{tab='gram';home()};
+const run=()=>mcq(b,g[4].split(';').map(x=>{const f=x.split('|');return{h:`<div class="en" style="font-size:1.5rem;font-weight:700;margin:8px 0">${f[0]}</div><p style="margin:0">صحیح لفظ چنیں</p>`,o:f[1].split('/').map(t=>[t]),a:+f[2]}}),'g'+i,run,()=>gram(i));
+$.querySelector('#go').onclick=run;}
+function talk(i){
+const s=T[i];
+$.innerHTML=`<div class="top"><button class="ghost" id="back">واپس</button><b>${s.t}</b></div><p class="sub" style="margin-bottom:8px">فرض کریں آپ سامنے والے سے بات کر رہے ہیں۔ ہر بار بہترین جواب چنیں۔</p><div id="body"></div>`;
+$.querySelector('#back').onclick=()=>{tab='talk';home()};
+const items=s.d.map(x=>{const f=x.split('|'),o=shuf([[f[2],f[3],1],[f[4],f[5],0],[f[6],f[7],0]]);return{h:`<div class="en" style="font-size:1.4rem;font-weight:700;margin-top:6px">${f[0]}</div><div style="color:var(--mute)">${f[1]}</div><button class="say" data-t="${f[0]}">🔊 سنیں</button><p style="margin:8px 0 0">آپ کیا جواب دیں گے؟</p>`,o:o.map(y=>[y[0],y[1]]),a:o.findIndex(y=>y[2])}});
+const run=()=>mcq(document.getElementById('body'),shuf(items.slice()).length?items:items,'s'+i,run,()=>{tab='talk';home()});
+run();}
+home=function(){
+const ok=l=>(S.done[l.id]||0)>=Math.ceil(.6*Math.min(8,l.w.length));
+const tabs=[['day','روزانہ'],['les','سبق'],['lis','سنیں'],['spk','بولیں'],['syn','مترادف و متضاد'],['wri','لکھیں'],['talk','بات چیت'],['gram','گرامر (اختیاری)']];
+const tabs0=[['les','سبق'],['gram','گرامر'],['talk','بات چیت'],['spk','بولیں']];
+let h=`<h1>انگریزی سیکھیں</h1><div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" aria-selected="${tab==t[0]}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>`;
+const card=(a,badge,title,sub)=>`<button class="lesson" ${a}><span class="badge en">${badge}</span><span><b>${title}</b><small>${sub}</small></span></button>`;
+if(tab=='les')[1,2,3,4,5].forEach(lv=>{
+const open=lv==1||(L.filter(l=>(l.lv||1)==lv-1).every(ok)&&(REQ[lv]||[]).every(g=>(S.done['g'+g]||0)>=2));
+h+=`<h2 class="lv">لیول ${digits(lv)}: ${LV[lv-1]}</h2>`+(open?L.map((l,i)=>[l,i]).filter(x=>(x[0].lv||1)==lv).map(([l,i])=>card('data-i="'+i+'"',l.e,l.t,digits(l.w.length)+' الفاظ'+(S.done[l.id]!=null?' · بہترین: '+digits(S.done[l.id])+'/'+digits(Math.min(8,l.w.length)):''))).join(''):'<p class="lock">'+reqTxt(lv)+'🔒 پچھلے لیول کے ہر سبق میں کم از کم ۶۰٪ نمبر لیں تو یہ کھل جائے گا۔</p>');});
+if(tab=='gram')h+='<p class="sub">★ والے موضوعات لیول کھولنے کے لیے لازمی ہیں۔ باقی اختیاری ہیں۔</p>'+G.map((g,i)=>card('data-g="'+i+'"',g[1],(REQ_ALL.includes(i)?'★ ':'')+g[0],S.done['g'+i]!=null?'بہترین: '+digits(S.done['g'+i])+'/'+digits(g[4].split(';').length):'نیا')).join('');
+if(tab=='lis')h+='<p class="sub">انگریزی سنیں اور اس کا مطلب چنیں۔ لکھے ہوئے الفاظ نہیں دکھائے جاتے۔</p>'+POOL().map((s,i)=>card('data-l="'+i+'"',s.e,s.t,digits(s.w.length)+' آئٹم'+(S.done['l'+i]!=null?' · بہترین: '+digits(S.done['l'+i]):''))).join('');
+if(tab=='wri')h+='<p class="sub">اردو مطلب دیکھیں، انگریزی لکھیں۔ مدد کے لیے 🔊 سن سکتے ہیں۔</p>'+POOL().map((s,i)=>card('data-w="'+i+'"',s.e,s.t,digits(s.w.length)+' آئٹم'+(S.done['w'+i]!=null?' · بہترین: '+digits(S.done['w'+i]):''))).join('');
+if(tab=='day'){const d=S.done.dlog||{s:0,last:''};h+=`<div class="card"><div class="result">🔥 ${digits(d.last==today()||d.last==yday()?d.s:0)}</div><p style="margin:0">لگاتار دن</p><p>آج کی مشق: ۳ سنیں، ۳ لکھیں، ۳ بولیں۔ تقریباً ۵ منٹ۔</p><button class="primary" id="dstart">${d.last==today()?'آج دوبارہ مشق کریں':'آج کی مشق شروع کریں'}</button></div>`}
+if(tab=='wri')h+='<h2 class="lv">پیغام لکھیں</h2><p class="sub" style="margin-bottom:8px">اپنے الفاظ میں پورا جملہ لکھیں۔ ہم ضروری نکات جانچیں گے۔</p>'+MSG.map((m,i)=>card('data-m="'+i+'"','Msg',m[0].split('۔')[0],S.done['m'+i]!=null?'بہترین: '+digits(S.done['m'+i])+'/'+digits(m[2].length):'لکھ کر دیکھیں')).join('');
+if(tab=='syn')h+='<p class="sub" style="margin-bottom:8px">مترادف (ہم معنی) اور متضاد (الٹا) الفاظ سیکھیں۔ اس سے آپ ایک بات کئی طریقوں سے کہنا سیکھتے ہیں۔</p>'+card('data-y="s"','= ≠','لفظیں اور جوڑے دیکھیں',digits(SA.length)+' الفاظ')+card('data-y="q"','Quiz','آزمائش',S.done['y']!=null?'بہترین: '+digits(S.done['y'])+'/'+digits(8):'ہم معنی اور متضاد کی مشق');
+if(tab=='spk')h+=SP().map((s,i)=>card('data-p="'+i+'"',s.e,s.t,digits(s.w.length)+' جملے'+(S.done['p'+i]!=null?' · بہترین: '+digits(S.done['p'+i]):''))).join('');
+if(tab=='talk')h+=T.map((s,i)=>card('data-s="'+i+'"',s.e,s.t,S.done['s'+i]!=null?'بہترین: '+digits(S.done['s'+i])+'/'+digits(s.d.length):'بات چیت کی مشق')).join('');
+$.innerHTML=h;
+$.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;home()});
+$.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>lesson(+b.dataset.i,'learn'));
+$.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>gram(+b.dataset.g));
+$.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>lis(+b.dataset.l));
+$.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>wri(+b.dataset.w));
+const ds=$.querySelector('#dstart');if(ds)ds.onclick=daily;
+$.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>msg(+b.dataset.m));
+$.querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>syn(b.dataset.y));
+$.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>speak(+b.dataset.p));
+$.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>talk(+b.dataset.s));
+};
+home();
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}
+</script>
+</body>
+</html>
